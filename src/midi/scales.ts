@@ -1,4 +1,4 @@
-// Scale presets for the editor's "Fill keys" (handoff 5.1 / 13).
+// Scale presets for the editor's "Fill keys".
 
 export const PITCH_CLASSES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 

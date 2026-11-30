@@ -18,7 +18,7 @@ import * as takeRecorder from "./devhub/takeRecorder";
 
 type AudioState = "idle" | "loading" | "ready" | "error";
 
-// Computer-keyboard mapping (handoff 5.1): code -> [row, keyIndex].
+// Computer-keyboard mapping: code -> [row, keyIndex].
 // Row 0 = petal 1, row 1 = petal 2, row 2 = petal 3; Shift adds 3 (petals 4–6).
 const KEY_ROWS: Record<string, [number, number]> = {};
 ["Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6"].forEach((c, i) => (KEY_ROWS[c] = [0, i]));

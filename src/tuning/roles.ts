@@ -1,4 +1,4 @@
-// Voice-role assignment from configured note ranges (handoff 7.3). Used by the
+// Voice-role assignment from configured note ranges. Used by the
 // editor display now and by the tuning engine in a later step.
 
 import type { AppConfig, PetalConfig, Role } from "../state/config";

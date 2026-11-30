@@ -19,7 +19,7 @@ Stages:
 import csv, json, math, os, sys, time
 import numpy as np
 
-ROOT = "/private/tmp/claude-501/-Users-sophiegrodin-Desktop/15b0b777-5187-4bcc-b68e-c59553ae8cd8/scratchpad/at-run"
+ROOT = "at-run"
 CSV_PATH = os.path.join(ROOT, "notes_tables", "dagstuhl.csv")
 BACKUP = os.path.join(ROOT, "notes_tables", "dagstuhl_v1_uniform_backup.csv")
 TRACK_MAP = os.path.join(ROOT, "code", "dagstuhl_v2_track_map.json")

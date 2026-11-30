@@ -1,4 +1,4 @@
-// Petal editor (handoff 5.1): name, instrument, scale-fill, per-key notes,
+// Petal editor: name, instrument, scale-fill, per-key notes,
 // tuning role, and test keys. Opens for one petal.
 
 import { useEffect, useMemo, useState } from "react";

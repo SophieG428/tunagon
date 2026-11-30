@@ -1,4 +1,4 @@
-// Event log (handoff 7.6): one row per sounding note, captured at note-on and
+// Event log: one row per sounding note, captured at note-on and
 // finalized at note-off, downloadable as CSV. This is the evidence for "here is
 // what my instrument does" and the training data for the section-11 ML model.
 

@@ -1,6 +1,5 @@
 // The petal hexagon: flat sides top and bottom, vertices at 3 and 9 o'clock.
-// Six triangles numbered 0..5 *clockwise* from the upper-right triangle
-// (Sophie's change 2026-10-29; handoff 5.3 originally specified counter-clockwise).
+// Six triangles numbered 0..5 clockwise from the upper-right triangle.
 // Triangle t shows physical key `physicalKey(t, layout)`, lights while that key
 // is down, with brightness following pressure.
 //

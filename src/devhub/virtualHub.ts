@@ -1,4 +1,4 @@
-// Virtual hub (handoff 5.1): fakes the real hub so the app can be developed
+// Virtual hub: fakes the real hub so the app can be developed
 // without hardware. It emits BYTE-IDENTICAL MIDI to the real hub — same note
 // table, same per-petal channels, CC11 sent before each Note On — so the voice
 // engine can't tell them apart.

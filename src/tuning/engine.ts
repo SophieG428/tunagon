@@ -1,15 +1,14 @@
-// RESULTS_v3 rule tuning engine (handoff section 7). Computes a per-note pitch
+// RESULTS_v3 rule tuning engine. Computes a per-note pitch
 // offset in cents: part-role offset + step-down + (optional) leap-down + a
 // long-note flattening ramp, all scaled by `scale`, plus a shared slow drift
-// (not scaled). The integration contract (handoff 11.4) lives here: `offset()`.
+// (not scaled). The main entry point is `offset()`.
 //
-// Definitions follow ~/Desktop/Research/RESULTS_v3_virtuoso_strings.md:
+// Definitions follow research/v3/RESULTS_v3_virtuoso_strings.md:
 //   step down  = approached from above by 1-2 semitones  (+3)
 //   leap down  = approached from above by >= 5 semitones  (-2.5, off by default)
 //   long note  = held >= 1 s  (ramps to -3)
 // The 3-4 semitone downward interval is neither (no measured effect), so it gets
-// no step/leap term. This leap threshold (>=5) is the one change from the handoff
-// defaults (which implied >=3); told to Sophie.
+// no step/leap term.
 
 import type { AppConfig, Role } from "../state/config";
 
@@ -65,7 +64,7 @@ export class TuningEngine {
 
   /**
    * Classify a new note's approach from the petal's previous note, then record
-   * this note as the petal's new previous note (handoff 7.4). Call once, at
+   * this note as the petal's new previous note. Call once, at
    * note-on, using the intended target note (before tuning).
    */
   classifyApproach(petal: number, target: number, now: number): Approach {

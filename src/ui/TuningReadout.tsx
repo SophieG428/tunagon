@@ -1,4 +1,4 @@
-// Tuning readout strip (handoff 5.1): for every sounding note, the offset
+// Tuning readout strip: for every sounding note, the offset
 // breakdown that makes the research visible. Also shows the shared drift and
 // each present petal's role.
 

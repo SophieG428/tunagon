@@ -12,11 +12,11 @@ from collections import defaultdict
 
 import numpy as np
 
-sys.path.insert(0, '/private/tmp/claude-501/-Users-sophiegrodin-Desktop/15b0b777-5187-4bcc-b68e-c59553ae8cd8/scratchpad/at-run/code')
+sys.path.insert(0, 'at-run/code')
 from truescore_align import extract_voices_midi, hz_to_midi_float, et_hz
 from esmuc_v2_build import align_track_drift
 
-ROOT = '/private/tmp/claude-501/-Users-sophiegrodin-Desktop/15b0b777-5187-4bcc-b68e-c59553ae8cd8/scratchpad/at-run'
+ROOT = 'at-run'
 CSV = f'{ROOT}/notes_tables/esmuc.csv'
 TRANSPOSE = 0  # A grid (performed edition), coordinator decision 2026-10-07
 

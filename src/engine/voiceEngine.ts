@@ -1,7 +1,7 @@
-// Voice engine (handoff section 6): consumes the hub's raw MIDI stream, inverts
+// Voice engine: consumes the hub's raw MIDI stream, inverts
 // the hub table to (petal, key), applies the user's config, and plays each
 // sounding note on its own channel (channel rotation) through the SoundEngine.
-// Pitch offsets come from the RESULTS_v3 tuning engine (section 7); a 20 ms tick
+// Pitch offsets come from the RESULTS_v3 tuning engine; a 20 ms tick
 // advances drift + the long-note ramp and re-sends pitch bend when it moves.
 
 import { type AppConfig, type ExpressionMode, type PetalConfig, type Role } from "../state/config";
@@ -14,7 +14,7 @@ import { type Approach, TuningEngine } from "../tuning/engine";
 import { removeReadoutRow, setDrift, setReadoutRow } from "../tuning/readout";
 import { appendLogRow, isLogEnabled } from "../devhub/eventLog";
 
-const DIGITAL_KEY = 5; // key 6 (A) is on/off only (handoff 2.2)
+const DIGITAL_KEY = 5; // key 6 (A) is on/off only
 
 interface Voice {
   petal: number;
@@ -25,7 +25,7 @@ interface Voice {
   role: Role;
   approach: Approach;
   sentCents: number; // last pitch-bend value sent, in cents
-  // Captured at note-on for the event log (handoff 7.6):
+  // Captured at note-on for the event log:
   velHub: number;
   velApp: number;
   instrument: string;
@@ -170,7 +170,7 @@ export class VoiceEngine {
     voice.onStepCents = bdOn.step;
     voice.onTotalCents = bdOn.total;
 
-    // Order matters (handoff 6.2): program -> volume/pan -> bend -> CC11 -> Note On.
+    // Order matters: program -> volume/pan -> bend -> CC11 -> Note On.
     // Non-GM instruments (e.g. Ukulele = bank 8) need a Bank Select (CC0) before
     // the program change; GeneralUser GS selects its variations that way.
     if (this.channelProgram.get(channel) !== program || (this.channelBank.get(channel) ?? 0) !== bank) {
@@ -236,7 +236,7 @@ export class VoiceEngine {
     }
 
     // Hold the channel out of the pool briefly so its release tail isn't retuned
-    // by the next note on that channel (handoff 6.2).
+    // by the next note on that channel.
     const giveBack = () => {
       if (!this.freeChannels.includes(voice.channel)) this.freeChannels.push(voice.channel);
     };
@@ -270,7 +270,7 @@ export class VoiceEngine {
     }
   }
 
-  /** 20 ms engine tick (handoff 7.5): advance drift + the long-note ramp,
+  /** 20 ms engine tick: advance drift + the long-note ramp,
    *  re-send pitch bend for voices whose offset moved >= 0.05 cents, refresh the
    *  readout. Resets drift when the tuning mode is switched. */
   private tick() {
@@ -305,7 +305,7 @@ export class VoiceEngine {
   }
 
   /** Release a petal's sounding voices — called when its keys or instrument
-   *  change, so no note is stuck on an old pitch/instrument (handoff 5.2). */
+   *  change, so no note is stuck on an old pitch/instrument. */
   releasePetal(petalId: number) {
     for (const voice of [...this.voices.values()]) {
       if (voice.petal === petalId) this.releaseVoice(voice, true);

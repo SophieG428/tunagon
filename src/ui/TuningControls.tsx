@@ -1,4 +1,4 @@
-// Top-bar tuning controls (handoff 5.1): the ET / Ensemble switch and the
+// Top-bar tuning controls: the ET / Ensemble switch and the
 // `scale` slider — the demo control you flip while playing.
 
 import { configStore, useConfig } from "../state/store";

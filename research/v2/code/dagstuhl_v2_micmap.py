@@ -7,7 +7,7 @@ emit (a) the fetch list of absolute Desktop paths, (b) a JSON track->wav map.
 """
 import json, os, re, sys
 
-ROOT = "/private/tmp/claude-501/-Users-sophiegrodin-Desktop/15b0b777-5187-4bcc-b68e-c59553ae8cd8/scratchpad/at-run"
+ROOT = "at-run"
 LOG = os.path.join(ROOT, "logs", "dagstuhl_agent.md")
 WAVLIST = os.path.join(ROOT, "code", "wav_listing.txt")
 DESKTOP_AUDIO = ("<path to your datasets folder>/"

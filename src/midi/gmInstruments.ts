@@ -59,7 +59,7 @@ export const GM_FAMILIES: GMFamily[] = [
   { name: "Sound Effects", start: 120 },
 ];
 
-/** Favorites row for the instrument picker (handoff 5.1). */
+/** Favorites row for the instrument picker. */
 export const FAVORITE_PROGRAMS = [0, 24, 25, 27, 32, 33, 40, 41, 42, 43, 48, 52, 73, 71, 68, 56, 11, 12, 19];
 
 /** A specific instrument: a GM program on a given bank. bank 0 = standard GM. */

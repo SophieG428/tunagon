@@ -1,4 +1,4 @@
-// The one settings document (handoff section 4). Everything the app shows is
+// The one settings document. Everything the app shows is
 // derived from this plus live state. Designed so Phase 2 can serialize the
 // per-petal part into a hub SysEx message.
 
@@ -65,7 +65,7 @@ export interface AppConfig {
   presetName: string;
 }
 
-/** Default expression mode by GM family (handoff 6.5). */
+/** Default expression mode by GM family. */
 export function defaultExpressionMode(program: number): ExpressionMode {
   const swell =
     (program >= 16 && program <= 23) || // organ

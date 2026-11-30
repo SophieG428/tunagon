@@ -1,4 +1,4 @@
-// Hub note/channel mapping (handoff 1.2) and its inverse.
+// Hub note/channel mapping and its inverse.
 //
 // The current hub firmware walks up the C-major scale: for (petalId, key) it
 // emits a MIDI note computed from the formula below, on a per-petal channel.

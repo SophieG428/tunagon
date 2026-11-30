@@ -1,4 +1,4 @@
-// Hub status + MIDI input picker for the top bar (handoff 5.1).
+// Hub status + MIDI input picker for the top bar.
 
 import { midiInput, useMidiInput } from "../midi/midiInput";
 

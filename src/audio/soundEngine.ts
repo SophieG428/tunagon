@@ -23,13 +23,13 @@ import { WorkletSynthesizer } from "spessasynth_lib";
 import workletUrl from "spessasynth_lib/dist/spessasynth_processor.min.js?url";
 
 /** Pitch-bend range, in semitones, set on every channel. 8192 steps / 200 cents
- *  = 0.024 cents/step — finer than audible. Kept in ONE place (handoff 6.1). */
+ *  = 0.024 cents/step — finer than audible. Kept in ONE place. */
 export const BEND_RANGE_SEMITONES = 2;
 
 /** All 16 MIDI channels (0-based). */
 export const ALL_CHANNELS: readonly number[] = Array.from({ length: 16 }, (_, i) => i);
 
-/** Channel pool for per-note voice allocation (handoff 6.3): channels 1–9 and
+/** Channel pool for per-note voice allocation: channels 1–9 and
  *  11–16 = 0-based 0–8 and 10–15. Channel 10 (index 9) is GM drums; never used. */
 export const VOICE_CHANNELS: readonly number[] = ALL_CHANNELS.filter((c) => c !== 9);
 
@@ -44,7 +44,7 @@ export interface LoadProgress {
   total: number;
 }
 
-/** Convert a pitch offset in cents to a 14-bit pitch-wheel value (handoff 6.3). */
+/** Convert a pitch offset in cents to a 14-bit pitch-wheel value. */
 export function centsToPitchWheel(cents: number): number {
   const v = 8192 + Math.round((cents / (100 * BEND_RANGE_SEMITONES)) * 8192);
   return Math.max(0, Math.min(16383, v));
@@ -184,8 +184,7 @@ export class SoundEngine {
     const synth = this.synth;
     if (!synth) return;
     for (const ch of ALL_CHANNELS) {
-      // Dry by default (Sophie's choice): effects live in a Settings -> Audio FX
-      // panel added in a later step. Zero the reverb (CC91) and chorus (CC93) sends.
+      // Dry by default. Zero the reverb (CC91) and chorus (CC93) sends.
       synth.sendMessage([0xb0 | ch, 91, 0]);
       synth.sendMessage([0xb0 | ch, 93, 0]);
       // Pitch-bend range ±BEND_RANGE_SEMITONES for the tuning engine.
@@ -273,7 +272,7 @@ export class SoundEngine {
     }
   }
 
-  // --- Check A helper: play one note for a fixed duration ---
+  // --- Test helper: play one note for a fixed duration ---
 
   /** Play a single note (default: Acoustic Grand Piano, middle C) for durationMs. */
   playTestNote(

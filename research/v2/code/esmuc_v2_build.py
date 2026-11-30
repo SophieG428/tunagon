@@ -14,10 +14,10 @@ from collections import defaultdict
 
 import numpy as np
 
-sys.path.insert(0, '/private/tmp/claude-501/-Users-sophiegrodin-Desktop/15b0b777-5187-4bcc-b68e-c59553ae8cd8/scratchpad/at-run/code')
+sys.path.insert(0, 'at-run/code')
 from truescore_align import extract_voices_music21, nw_align, hz_to_midi_float, et_hz
 
-ROOT = '/private/tmp/claude-501/-Users-sophiegrodin-Desktop/15b0b777-5187-4bcc-b68e-c59553ae8cd8/scratchpad/at-run'
+ROOT = 'at-run'
 CSV = f'{ROOT}/notes_tables/esmuc.csv'
 BACKUP = f'{ROOT}/notes_tables/esmuc_v1_backup.csv'
 SEED = 20260813

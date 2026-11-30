@@ -1,4 +1,4 @@
-// Web MIDI input (handoff 3.1, 5.1): connects to the real hub and routes its
+// Web MIDI input: connects to the real hub and routes its
 // MIDI into the same handler the virtual hub uses, so the engine can't tell them
 // apart. Auto-selects the "Daisy" input, remembers the choice, re-scans on
 // plug/unplug, and fires onDisconnect (all notes off) when the hub goes away.
